@@ -109,6 +109,11 @@ fun CameraScreen(
                             delay(1000)
                         }
                         timerCountdown = null
+
+                        // Screen flash
+                        showFlash = true
+                        delay(100)
+                        showFlash = false
                     }
                 }
 
@@ -265,10 +270,12 @@ fun CameraScreen(
                             }
 
                             else -> {
-                                showFlash = true
-                                scope.launch {
-                                    delay(100)
-                                    showFlash = false
+                                if (state.timerSeconds == 0) {
+                                    showFlash = true
+                                    scope.launch {
+                                        delay(100)
+                                        showFlash = false
+                                    }
                                 }
 
                                 viewModel.capturePhoto()
